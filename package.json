@@ -1,0 +1,29 @@
+{
+  "name": "underground-gaming-bunker-short",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D Engineering Short in Remotion + Three.js: Underground Gaming Bunker",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "typecheck": "tsc --noEmit",
+    "still": "remotion still UndergroundBunkerShort out/preview.png --frame=300 --gl=angle",
+    "render": "remotion render UndergroundBunkerShort out/underground-bunker.mp4 --gl=angle"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.1.2",
+    "@remotion/cli": "4.0.552",
+    "@remotion/google-fonts": "4.0.552",
+    "@remotion/three": "4.0.552",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.552",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.175.0",
+    "typescript": "^5.8.3"
+  }
+}

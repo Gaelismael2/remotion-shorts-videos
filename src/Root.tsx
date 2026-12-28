@@ -1,0 +1,29 @@
+import React from 'react';
+import { Composition } from 'remotion';
+import { PuebloPalabrasVideo } from './pueblo/PuebloPalabrasVideo';
+import { PUEBLO_CONFIG } from './data/puebloTimestamps';
+import { UndergroundBunkerVideo } from './UndergroundBunkerVideo';
+import { VIDEO_CONFIG } from './config/timeline';
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id={PUEBLO_CONFIG.id}
+        component={PuebloPalabrasVideo}
+        durationInFrames={PUEBLO_CONFIG.durationInFrames}
+        fps={PUEBLO_CONFIG.fps}
+        width={PUEBLO_CONFIG.width}
+        height={PUEBLO_CONFIG.height}
+      />
+      <Composition
+        id={VIDEO_CONFIG.id}
+        component={UndergroundBunkerVideo}
+        durationInFrames={VIDEO_CONFIG.durationInFrames}
+        fps={VIDEO_CONFIG.fps}
+        width={VIDEO_CONFIG.width}
+        height={VIDEO_CONFIG.height}
+      />
+    </>
+  );
+};
