@@ -1,5 +1,6 @@
 import React from 'react';
 import { Composition } from 'remotion';
+import { PuebloPalabras3DVideo } from './pueblo3d/PuebloPalabras3DVideo';
 import { PuebloPalabrasVideo } from './pueblo/PuebloPalabrasVideo';
 import { PUEBLO_CONFIG } from './data/puebloTimestamps';
 import { UndergroundBunkerVideo } from './UndergroundBunkerVideo';
@@ -8,6 +9,14 @@ import { VIDEO_CONFIG } from './config/timeline';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="PuebloPalabras3DShort"
+        component={PuebloPalabras3DVideo}
+        durationInFrames={PUEBLO_CONFIG.durationInFrames}
+        fps={PUEBLO_CONFIG.fps}
+        width={PUEBLO_CONFIG.width}
+        height={PUEBLO_CONFIG.height}
+      />
       <Composition
         id={PUEBLO_CONFIG.id}
         component={PuebloPalabrasVideo}
