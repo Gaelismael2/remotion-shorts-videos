@@ -1,5 +1,6 @@
 import React from 'react';
 import { Composition } from 'remotion';
+import { PuebloPalabras3DProVideo } from './pueblo3dpro/PuebloPalabras3DProVideo';
 import { PuebloPalabrasPixarVideo } from './pixar/PuebloPalabrasPixarVideo';
 import { PuebloPalabras3DVideo } from './pueblo3d/PuebloPalabras3DVideo';
 import { PuebloPalabrasVideo } from './pueblo/PuebloPalabrasVideo';
@@ -10,6 +11,14 @@ import { VIDEO_CONFIG } from './config/timeline';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="PuebloPalabras3DProShort"
+        component={PuebloPalabras3DProVideo}
+        durationInFrames={PUEBLO_CONFIG.durationInFrames}
+        fps={PUEBLO_CONFIG.fps}
+        width={PUEBLO_CONFIG.width}
+        height={PUEBLO_CONFIG.height}
+      />
       <Composition
         id="PuebloPalabrasPixarShort"
         component={PuebloPalabrasPixarVideo}
