@@ -114,12 +114,12 @@ const Dining: React.FC<{ sway?: number; lamp?: number; lift?: number }> = ({ swa
     </group>
   </group>
 );
-const Folder: React.FC<{ p: V3; rot?: V3; open?: number; s?: number; hl1?: number; hl2?: number }> = ({ p, rot = [0, 0, 0], open = 0, s = 0.3, hl1 = 0, hl2 = 0 }) => {
+const Folder: React.FC<{ p: V3; rot?: V3; open?: number; s?: number; hl1?: number; hl2?: number; reveal?: boolean }> = ({ p, rot = [0, 0, 0], open = 0, s = 0.3, hl1 = 0, hl2 = 0, reveal }) => {
   const H = s * 1.367; const hl = (y: number, h: number, t: number) => (t > 0 ? <mesh position={[-s * 0.44 + (s * 0.86 * t) / 2, y, 0.0028]}><planeGeometry args={[s * 0.86 * t, h]} /><meshBasicMaterial color="#ffe04a" transparent blending={THREE.MultiplyBlending} premultipliedAlpha toneMapped={false} depthWrite={false} /></mesh> : null);
   return (
     <group position={p} rotation={rot}><group rotation={[-P / 2, 0, 0]}>
       <Box p={[0, 0, -0.004]} s={[s * 1.04, H * 1.03, 0.005]}><Mat c="#c79a55" /></Box>
-      <mesh><planeGeometry args={[s, H]} /><Mat map={contract()} r={0.75} /></mesh>
+      <mesh><planeGeometry args={[s, H]} /><Mat map={contract(reveal)} r={0.75} /></mesh>
       {hl(H * 0.232, H * 0.155, hl1)}{hl(-H * 0.306, H * 0.155, hl2)}
       <group position={[-s * 0.52, 0, 0.002]} rotation={[0, -open * P * 0.97, 0]}>
         <mesh position={[s * 0.52, 0, 0.003]}><planeGeometry args={[s * 1.04, H * 1.03]} /><Mat map={folder()} r={0.75} /></mesh>
@@ -296,7 +296,7 @@ const S5: React.FC<SV> = ({ f }) => {
   let cam: Cam = f < el ? dolly(A, { p: [0, 1.56, 0.0], l: [0, 0.8, -0.04], fov: 48, roll: -0.03 }, ramp(f, er + 4, at(5, 'memoria'))) : dolly({ p: [0, 1.62, 0.05], l: [0, 0.8, 0], fov: 48 }, { p: [0, 1.53, 0.26], l: [0, 0.8, 0.17], fov: 48, roll: 0.035 }, ramp(f, el + 6, mu));
   cam = shake(hand(cam, f, 0.006), f, mu, 0.012, 18);
   return (<><Stage wide={1} cam={cam} env={0.24} bg="#120d0a"><Box p={[0, 0.76, 0]} s={[1.6, 0.05, 1.2]}><Mat map={wood('#6d4124', [1.6, 1.2])} r={0.4} bump={0.6} /></Box><Key p={[-0.7, 2.3, 0.4]} to={[0, 0.8, 0]} i={16} c="#ffe0b4" a={0.42} />
-    <Folder p={[0, 0.8, 0]} s={0.36} open={open} hl1={h1} hl2={f >= el ? h2 : 0} />
+    <Folder p={[0, 0.8, 0]} s={0.36} reveal={f >= el} open={open} hl1={h1} hl2={f >= el ? h2 : 0} />
     <Actor who="hijo" outfit="sudadera" band f={f} pos={[0, 0, 0.86]} rot={P} legs={false} lean={[0.05, 0, 0]} handL={open > 0.02 && open < 0.98 ? mix3([0.22, 0.87, 0.66], [0.42, 0.95, 0.7], open) : [0.25 + open * 0.02, 0.86, 0.68 - (f >= el ? 0.06 : 0)]} handR={[-0.25, 0.86, 0.68]} /></Stage>
     <Vignette a={0.6 + h2 * 0.2} /><Flash f={f} at={mu} c="#ff1414" a={0.22} /></>);
 };

@@ -114,7 +114,8 @@ export const eye = (iris: string) => canvasTex(`eye${iris}`, 1024, 512, (c, w, h
   c.fillStyle = '#070404'; c.beginPath(); c.arc(x, y, R * 0.5, 0, 7); c.fill();
 });
 
-export const contract = () => canvasTex('contract', 1024, 1400, (c, w, h) => {
+/** reveal=false: la parte del fallecimiento aun no se lee (no arruina el giro) */
+export const contract = (reveal = true) => canvasTex(`contract${reveal}`, 1024, 1400, (c, w, h) => {
   c.fillStyle = '#f4eedd'; c.fillRect(0, 0, w, h); speckle(c, w, h, 3000, 0.02);
   c.fillStyle = '#23364d'; c.fillRect(0, 0, w, 24);
   c.font = '900 44px MontserratX'; c.fillText('HOSPITAL SAN GABRIEL', 80, 112);
@@ -124,6 +125,7 @@ export const contract = () => canvasTex('contract', 1024, 1400, (c, w, h) => {
   c.font = '700 32px CourierX'; c.fillStyle = '#3a3a3a';
   ['Paciente: MATEO R.', 'Fecha del accidente: 14 OCT 2026', 'Autoriza: la madre del paciente'].forEach((l, i) => c.fillText(l, 80, 530 + i * 48));
   c.fillStyle = 'rgba(30,30,30,.28)'; for (let i = 0; i < 6; i++) c.fillRect(80, 690 + i * 34, (w - 160) * (0.7 + rnd(i) * 0.3), 11);
+  if (!reveal) { for (let i = 6; i < 18; i++) c.fillRect(80, 690 + i * 34, (w - 160) * (0.7 + rnd(i) * 0.3), 11); return; }
   c.fillStyle = '#4b4b4b'; c.font = '700 34px CourierX'; c.fillText('Estado del paciente original:', 80, 968);
   c.fillStyle = '#b01420'; c.font = '900 92px MontserratX'; c.fillText('FALLECIDO', 80, 1080); c.fillText('EN TRASLADO', 80, 1180);
   c.strokeStyle = '#23364d'; c.lineWidth = 4; c.beginPath(); c.moveTo(560, 1300); c.bezierCurveTo(620, 1220, 640, 1360, 700, 1280); c.bezierCurveTo(740, 1230, 760, 1330, 880, 1270); c.stroke();
