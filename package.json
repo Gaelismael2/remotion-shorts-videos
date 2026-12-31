@@ -8,7 +8,9 @@
     "build": "remotion bundle",
     "typecheck": "tsc --noEmit",
     "still": "remotion still UndergroundBunkerShort out/preview.png --frame=300 --gl=angle",
-    "render": "remotion render UndergroundBunkerShort out/underground-bunker.mp4 --gl=angle"
+    "render": "remotion render UndergroundBunkerShort out/underground-bunker.mp4 --gl=angle",
+    "mentira:audio": "PYTHONPATH=scripts/mentira python3 scripts/mentira/narration.py && PYTHONPATH=scripts/mentira python3 scripts/mentira/patch_07.py && python3 scripts/mentira/mix.py",
+    "mentira:render": "remotion render UltimaMentira out/ultima-mentira.mp4 --gl=swangle --crf=18"
   },
   "dependencies": {
     "@react-three/fiber": "^9.1.2",

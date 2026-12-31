@@ -1,5 +1,7 @@
 import React from 'react';
 import { Composition } from 'remotion';
+import { UltimaMentiraVideo } from './mentira/Video';
+import { FPS, TOTAL } from './mentira/timing';
 import { PuebloPalabras3DProVideo } from './pueblo3dpro/PuebloPalabras3DProVideo';
 import { PuebloPalabrasPixarVideo } from './pixar/PuebloPalabrasPixarVideo';
 import { PuebloPalabras3DVideo } from './pueblo3d/PuebloPalabras3DVideo';
@@ -11,6 +13,14 @@ import { VIDEO_CONFIG } from './config/timeline';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="UltimaMentira"
+        component={UltimaMentiraVideo}
+        durationInFrames={TOTAL}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="PuebloPalabras3DProShort"
         component={PuebloPalabras3DProVideo}
